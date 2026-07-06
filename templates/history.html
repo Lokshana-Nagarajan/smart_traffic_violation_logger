@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Dashboard</h3>
+
+<form method="GET" class="row mb-3">
+    <input name="vehicle" placeholder="Vehicle" class="col form-control m-1">
+    <input name="type" placeholder="Type" class="col form-control m-1">
+    <select name="status" class="col form-control m-1">
+        <option value="">All</option>
+        <option>Paid</option>
+        <option>Unpaid</option>
+    </select>
+    <button class="btn btn-warning col m-1">Filter</button>
+</form>
+
+<table class="table table-dark">
+<tr>
+<th>Vehicle</th><th>Type</th><th>Fine</th><th>Status</th><th>Action</th><th>QR</th><th>Challan</th>
+</tr>
+
+{% for r in data %}
+<tr>
+<td>{{r.vehicle_no}}</td>
+<td>{{r.violation_type}}</td>
+<td>₹{{r.fine}}</td>
+<td>
+<span class="badge bg-{{ 'success' if r.status=='Paid' else 'danger' }}">
+{{r.status}}
+</span>
+</td>
+
+<td>
+{% if r.status=='Unpaid' %}
+<a href="/pay/{{r.id}}" class="btn btn-warning btn-sm">Pay</a>
+{% else %}✔{% endif %}
+</td>
+
+<td><img src="/{{r.qr_code}}" width="60"></td>
+<td><a href="/challan/{{r.id}}" class="btn btn-info btn-sm">View</a></td>
+
+</tr>
+{% endfor %}
+
+</table>
+{% endblock %}

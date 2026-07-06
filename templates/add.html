@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Add Violation</h3>
+<form method="POST">
+    <input name="vehicle" class="form-control mb-2" placeholder="Vehicle No">
+    <input name="type" class="form-control mb-2" placeholder="Violation Type">
+    <input name="location" class="form-control mb-2" placeholder="Location">
+    <input name="fine" class="form-control mb-2" placeholder="Fine">
+    <button class="btn btn-success">Submit</button>
+</form>
+{% endblock %}

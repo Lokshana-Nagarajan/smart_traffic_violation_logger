@@ -1,0 +1,24 @@
+.challan-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.challan-card {
+    width: 600px;
+    background: #f7f1ff;
+    padding: 24px;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(90, 57, 179, 0.12);
+}
+
+.paid {
+    color: #2f855a;
+    font-weight: 600;
+}
+
+.unpaid {
+    color: #c53030;
+    font-weight: 600;
+}

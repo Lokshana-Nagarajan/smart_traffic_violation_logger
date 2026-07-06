@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height:80vh;">
+
+    <div class="card shadow-lg p-4 text-center" style="max-width:450px; width:100%; border-radius:15px;">
+
+        <!-- Title -->
+        <h3 class="mb-3">🚦 Traffic Violation Status</h3>
+
+        <!-- Status Badge -->
+        <div class="mb-3">
+            <span class="badge fs-5 px-4 py-2 
+                {{ 'bg-success' if r.status=='Paid' else 'bg-danger' }}">
+                {{ r.status }}
+            </span>
+        </div>
+
+        <hr>
+
+        <!-- Details -->
+        <div class="text-start">
+            <p><b>Vehicle No:</b> {{ r.vehicle_no }}</p>
+            <p><b>Violation:</b> {{ r.violation_type }}</p>
+            <p><b>Location:</b> {{ r.location }}</p>
+            <p><b>Date:</b> {{ r.date.strftime('%d-%m-%Y') }}</p>
+            <p><b>Fine Amount:</b> ₹{{ r.fine }}</p>
+        </div>
+
+        <hr>
+
+        <!-- Action -->
+        {% if r.status == 'Unpaid' %}
+            <a href="/pay/{{r.id}}" class="btn btn-warning w-100">
+                💳 Pay Now
+            </a>
+        {% else %}
+            <div class="text-success fw-bold">
+                ✔ Fine Paid Successfully
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
